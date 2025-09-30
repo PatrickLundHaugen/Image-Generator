@@ -7,13 +7,28 @@ import {Input} from "@/components/ui/input.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import {Skeleton} from "@/components/ui/skeleton.tsx";
 import {FaUser} from "react-icons/fa";
-import {length} from "autoprefixer";
+
+interface UnsplashUser {
+    username: string;
+}
+
+interface UnsplashUrls {
+    raw: string;
+    full: string;
+}
+
+interface UnsplashImage {
+    id: string;
+    alt_description: string;
+    urls: UnsplashUrls;
+    user: UnsplashUser;
+}
 
 function App() {
 
     const [img, setImg] = useState("");
-    const [res, setRes] = useState([]);
-    const [res2, setRes2] = useState([]);
+    const [res, setRes] = useState<UnsplashImage[]>([]);
+    const [res2, setRes2] = useState<UnsplashImage[]>([]);
     const accessKey = import.meta.env.VITE_API_KEY;
 
     const FetchRequest = async () => {
